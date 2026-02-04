@@ -1,0 +1,69 @@
+{
+  "name": "redux-demo-2025",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Redux demonstration using React 18, Webpack 5, and modern styling (PostCSS + Tailwind + Vanilla Extract)",
+  "main": "src/index.jsx",
+  "scripts": {
+    "dev": "webpack serve --config config/webpack.dev.js",
+    "build": "webpack --config config/webpack.prod.js",
+    "lint": "eslint src --fix",
+    "format": "prettier --write 'src/**/*.{js,jsx,ts,css}'",
+    "test": "jest",
+    "prepare": "husky install"
+  },
+  "keywords": [
+    "redux",
+    "react",
+    "webpack",
+    "tailwind",
+    "vanilla-extract"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-redux": "^9.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.23.0",
+    "identity-obj-proxy": "^3.0.0",
+    "style-loader": "^3.3.0",
+    "@babel/preset-env": "^7.23.0",
+    "@babel/preset-react": "^7.23.0",
+    "@testing-library/jest-dom": "^6.4.0",
+    "@testing-library/react": "^14.2.0",
+    "@vanilla-extract/css": "^1.14.0",
+    "@vanilla-extract/webpack-plugin": "^2.3.0",
+    "autoprefixer": "^10.4.0",
+    "babel-loader": "^9.1.0",
+    "css-loader": "^6.10.0",
+    "eslint": "^8.56.0",
+    "eslint-plugin-react": "^7.33.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "html-webpack-plugin": "^5.6.0",
+    "husky": "^9.0.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "lint-staged": "^15.2.0",
+    "mini-css-extract-plugin": "^2.7.0",
+    "postcss": "^8.4.0",
+    "postcss-loader": "^8.1.0",
+    "prettier": "^3.2.0",
+    "tailwindcss": "^3.4.0",
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.0",
+    "webpack-dev-server": "^4.15.0",
+    "webpack-merge": "^5.10.0"
+  },
+  "lint-staged": {
+    "src/**/*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "src/**/*.css": [
+      "prettier --write"
+    ]
+  }
+}
