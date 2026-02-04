@@ -96,10 +96,7 @@ export const TodoList = () => {
       {/* Loading state */}
       {status === 'loading' && filteredTodos.length === 0 && (
         <div className={styles.loadingContainer}>
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-8 h-8 border-2 border-primary-200 border-t-primary-500 rounded-full animate-spin" />
-            <span className="text-gray-500 text-sm">Loading todos...</span>
-          </div>
+          <div className={styles.spinner} />
         </div>
       )}
       

@@ -14,17 +14,44 @@
   }
 
   body {
-    @apply bg-gray-50 text-gray-900 min-h-screen;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
   }
 
   code, pre {
     font-family: 'JetBrains Mono', monospace;
   }
+
+  /* Smooth transitions for theme changes */
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color;
+    transition-duration: 0s;
+  }
 }
 
-/* Custom utility classes */
+/* Utility for centering content */
 @layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-accent-500;
+  .text-center {
+    text-align: center;
+  }
+  
+  .mb-4 {
+    margin-bottom: 1rem;
+  }
+  
+  .mb-12 {
+    margin-bottom: 3rem;
+  }
+
+  /* Loading spinner animation */
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .animate-spin {
+    animation: spin 0.8s linear infinite;
   }
 }

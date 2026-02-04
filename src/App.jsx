@@ -1,3 +1,6 @@
+import { useAppSelector } from './app/hooks';
+import { selectTheme } from './features/theme/themeSlice';
+import { lightTheme, darkTheme } from './styles/theme.css';
 import Header from './components/Layout/Header';
 import Counter from './features/counter/Counter';
 import TodoList from './features/todos/TodoList';
@@ -8,30 +11,36 @@ import * as layoutStyles from './components/Layout/layout.css';
  * 
  * The root component that composes all features.
  * Demonstrates how Redux-connected components work together.
+ * Applies theme class based on Redux state.
  */
 function App() {
+  // Get current theme from Redux store
+  const theme = useAppSelector(selectTheme);
+  const themeClass = theme === 'dark' ? darkTheme : lightTheme;
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className={`${themeClass} ${layoutStyles.appContainer}`}>
       <Header />
       
       <main className={layoutStyles.main}>
         {/* Page Title */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">
-            Learn <span className="text-gradient">Redux</span> by Example
+          <h1 className={layoutStyles.pageTitle}>
+            Learn <span className={layoutStyles.gradientText}>Redux</span> by Example
           </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className={layoutStyles.pageSubtitle}>
             This demo showcases Redux Toolkit with React 18. Explore the Counter 
             for basic state management and the Todo List for async operations.
+            Try the <strong>theme toggle</strong> to see Redux managing UI preferences!
           </p>
         </div>
         
         {/* Features Grid */}
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+        <div className={layoutStyles.featuresGrid}>
           {/* Counter Feature */}
           <section>
             <div className="mb-4">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-primary-600 bg-primary-100 rounded-full">
+              <span className={layoutStyles.featureBadge}>
                 Basic Example
               </span>
             </div>
@@ -41,7 +50,7 @@ function App() {
           {/* Todo List Feature */}
           <section>
             <div className="mb-4">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-accent-600 bg-purple-100 rounded-full">
+              <span className={layoutStyles.featureBadgeAccent}>
                 Async Thunks
               </span>
             </div>
@@ -50,30 +59,30 @@ function App() {
         </div>
         
         {/* Redux Concepts Section */}
-        <div className="max-w-4xl mx-auto mt-16">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+        <div className={layoutStyles.conceptsSection}>
+          <h2 className={layoutStyles.conceptsTitle}>
             Redux Core Concepts
           </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className={layoutStyles.conceptsGrid}>
             <ConceptCard 
               title="Store" 
               description="Single source of truth for app state"
-              color="primary"
+              variant="primary"
             />
             <ConceptCard 
               title="Actions" 
               description="Plain objects describing state changes"
-              color="accent"
+              variant="accent"
             />
             <ConceptCard 
               title="Reducers" 
               description="Pure functions that update state"
-              color="primary"
+              variant="primary"
             />
             <ConceptCard 
               title="Dispatch" 
               description="Method to trigger state updates"
-              color="accent"
+              variant="accent"
             />
           </div>
         </div>
@@ -109,21 +118,16 @@ function App() {
  * ConceptCard Component
  * 
  * A small card displaying a Redux concept.
- * Uses Tailwind utility classes for styling.
  */
-function ConceptCard({ title, description, color }) {
-  const colorClasses = color === 'primary' 
-    ? 'border-primary-200 bg-primary-50'
-    : 'border-purple-200 bg-purple-50';
-  
-  const titleColor = color === 'primary'
-    ? 'text-primary-700'
-    : 'text-accent-700';
+function ConceptCard({ title, description, variant }) {
+  const cardClass = variant === 'primary' 
+    ? layoutStyles.conceptCardPrimary 
+    : layoutStyles.conceptCardAccent;
 
   return (
-    <div className={`p-4 rounded-lg border-2 ${colorClasses}`}>
-      <h3 className={`font-semibold ${titleColor} mb-1`}>{title}</h3>
-      <p className="text-sm text-gray-600">{description}</p>
+    <div className={cardClass}>
+      <h3 className={layoutStyles.conceptCardTitle}>{title}</h3>
+      <p className={layoutStyles.conceptCardDescription}>{description}</p>
     </div>
   );
 }

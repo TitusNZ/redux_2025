@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import counterReducer from '../features/counter/counterSlice';
 import todosReducer from '../features/todos/todosSlice';
+import themeReducer from '../features/theme/themeSlice';
 
 /**
  * Redux Store Configuration
@@ -16,6 +17,7 @@ export const store = configureStore({
     // Each slice gets its own key in the state tree
     counter: counterReducer,
     todos: todosReducer,
+    theme: themeReducer,
   },
   // DevTools is automatically enabled in development
   devTools: process.env.NODE_ENV !== 'production',

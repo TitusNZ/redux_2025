@@ -1,11 +1,11 @@
+import ThemeToggle from '../../features/theme/ThemeToggle';
 import * as styles from './layout.css';
 
 /**
  * Header Component
  * 
- * Application header with logo and navigation.
- * Uses Vanilla Extract for component-specific styles
- * and Tailwind for utility classes.
+ * Application header with logo, navigation, and theme toggle.
+ * Uses Vanilla Extract for component-specific styles.
  */
 export const Header = () => {
   return (
@@ -43,6 +43,9 @@ export const Header = () => {
           >
             GitHub
           </a>
+          
+          {/* Theme Toggle */}
+          <ThemeToggle />
         </nav>
       </div>
     </header>

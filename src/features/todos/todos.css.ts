@@ -11,19 +11,25 @@ const slideOut = keyframes({
   to: { opacity: 0, transform: 'translateX(100%)' },
 });
 
+const spin = keyframes({
+  to: { transform: 'rotate(360deg)' },
+});
+
 export const container = style({
-  background: vars.colors.white,
+  background: vars.colors.surface,
   borderRadius: vars.borderRadius.xl,
   padding: vars.space['2xl'],
   boxShadow: vars.shadow.lg,
   maxWidth: '500px',
   margin: '0 auto',
+  border: `1px solid ${vars.colors.border}`,
+  transition: 'background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',
 });
 
 export const title = style({
   fontSize: vars.fontSize['2xl'],
   fontWeight: vars.fontWeight.bold,
-  color: vars.colors.gray800,
+  color: vars.colors.text,
   marginBottom: vars.space.lg,
   textAlign: 'center',
 });
@@ -39,21 +45,23 @@ export const input = style({
   padding: vars.space.md,
   fontSize: vars.fontSize.base,
   borderRadius: vars.borderRadius.md,
-  border: `2px solid ${vars.colors.gray200}`,
+  border: `2px solid ${vars.colors.border}`,
+  background: vars.colors.surface,
+  color: vars.colors.text,
   transition: vars.transition.fast,
   ':focus': {
     outline: 'none',
     borderColor: vars.colors.primary500,
   },
   '::placeholder': {
-    color: vars.colors.gray500,
+    color: vars.colors.textMuted,
   },
 });
 
 export const addButton = style({
   padding: `${vars.space.md} ${vars.space.lg}`,
   background: `linear-gradient(135deg, ${vars.colors.accent500} 0%, ${vars.colors.accent600} 100%)`,
-  color: vars.colors.white,
+  color: '#ffffff',
   fontWeight: vars.fontWeight.medium,
   borderRadius: vars.borderRadius.md,
   border: 'none',
@@ -79,8 +87,9 @@ export const filterContainer = style({
   justifyContent: 'center',
   marginBottom: vars.space.lg,
   padding: vars.space.sm,
-  background: vars.colors.gray100,
+  background: vars.colors.backgroundSecondary,
   borderRadius: vars.borderRadius.md,
+  transition: 'background-color 0.3s ease',
 });
 
 export const filterButton = style({
@@ -91,16 +100,16 @@ export const filterButton = style({
   border: 'none',
   cursor: 'pointer',
   background: 'transparent',
-  color: vars.colors.gray600,
+  color: vars.colors.textMuted,
   transition: vars.transition.fast,
   ':hover': {
-    color: vars.colors.primary600,
+    color: vars.colors.primary500,
   },
 });
 
 export const filterButtonActive = style([filterButton, {
-  background: vars.colors.white,
-  color: vars.colors.primary600,
+  background: vars.colors.surface,
+  color: vars.colors.primary500,
   boxShadow: vars.shadow.sm,
 }]);
 
@@ -115,11 +124,11 @@ export const todoItem = style({
   alignItems: 'center',
   gap: vars.space.md,
   padding: vars.space.md,
-  borderBottom: `1px solid ${vars.colors.gray100}`,
+  borderBottom: `1px solid ${vars.colors.borderLight}`,
   animation: `${fadeIn} 0.3s ease`,
-  transition: vars.transition.normal,
+  transition: 'background-color 0.2s ease',
   ':hover': {
-    background: vars.colors.gray50,
+    background: vars.colors.surfaceHover,
   },
   ':last-child': {
     borderBottom: 'none',
@@ -134,7 +143,7 @@ export const checkbox = style({
   width: '20px',
   height: '20px',
   borderRadius: vars.borderRadius.sm,
-  border: `2px solid ${vars.colors.gray300}`,
+  border: `2px solid ${vars.colors.border}`,
   cursor: 'pointer',
   appearance: 'none',
   display: 'flex',
@@ -142,13 +151,14 @@ export const checkbox = style({
   justifyContent: 'center',
   transition: vars.transition.fast,
   flexShrink: 0,
+  background: vars.colors.surface,
   ':checked': {
     background: vars.colors.primary500,
     borderColor: vars.colors.primary500,
   },
   ':checked::after': {
     content: '"✓"',
-    color: vars.colors.white,
+    color: '#ffffff',
     fontSize: vars.fontSize.xs,
     fontWeight: vars.fontWeight.bold,
   },
@@ -157,19 +167,19 @@ export const checkbox = style({
 export const todoText = style({
   flex: 1,
   fontSize: vars.fontSize.base,
-  color: vars.colors.gray800,
+  color: vars.colors.text,
   transition: vars.transition.fast,
 });
 
 export const todoTextCompleted = style([todoText, {
   textDecoration: 'line-through',
-  color: vars.colors.gray500,
+  color: vars.colors.textMuted,
 }]);
 
 export const deleteButton = style({
   padding: vars.space.xs,
   background: 'transparent',
-  color: vars.colors.gray400,
+  color: vars.colors.textMuted,
   border: 'none',
   cursor: 'pointer',
   fontSize: vars.fontSize.lg,
@@ -178,7 +188,7 @@ export const deleteButton = style({
   transition: vars.transition.fast,
   ':hover': {
     color: vars.colors.error,
-    background: vars.colors.gray100,
+    background: vars.colors.backgroundSecondary,
   },
 });
 
@@ -188,17 +198,17 @@ export const footer = style({
   alignItems: 'center',
   marginTop: vars.space.lg,
   paddingTop: vars.space.md,
-  borderTop: `1px solid ${vars.colors.gray200}`,
+  borderTop: `1px solid ${vars.colors.border}`,
 });
 
 export const statsText = style({
   fontSize: vars.fontSize.sm,
-  color: vars.colors.gray500,
+  color: vars.colors.textMuted,
 });
 
 export const clearButton = style({
   fontSize: vars.fontSize.sm,
-  color: vars.colors.gray500,
+  color: vars.colors.textMuted,
   background: 'transparent',
   border: 'none',
   cursor: 'pointer',
@@ -218,20 +228,15 @@ export const loadingContainer = style({
 export const spinner = style({
   width: '40px',
   height: '40px',
-  border: `3px solid ${vars.colors.gray200}`,
+  border: `3px solid ${vars.colors.border}`,
   borderTopColor: vars.colors.primary500,
   borderRadius: vars.borderRadius.full,
-  animation: 'spin 0.8s linear infinite',
-  '@keyframes': {
-    spin: {
-      to: { transform: 'rotate(360deg)' },
-    },
-  },
+  animation: `${spin} 0.8s linear infinite`,
 });
 
 export const emptyState = style({
   textAlign: 'center',
   padding: vars.space.xl,
-  color: vars.colors.gray500,
+  color: vars.colors.textMuted,
   fontSize: vars.fontSize.base,
 });
